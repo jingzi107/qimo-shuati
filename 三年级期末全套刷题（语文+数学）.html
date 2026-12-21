@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>三年级上册 · 期末全套刷题（语文+数学）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:linear-gradient(135deg,#89f7fe,#66a6ff); min-height:100vh; color:#333; overflow-x:hidden; }
+  .app { max-width:720px; margin:0 auto; padding:16px 14px 60px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; padding:6px 4px 14px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand .logo { font-size:34px; }
+  .brand h1 { font-size:20px; color:#123c6b; }
+  .brand .sub { font-size:12px; color:#5a7fa8; margin-top:2px; }
+  .stat-chip { background:#fff; border-radius:999px; padding:7px 14px; font-size:14px; font-weight:700; color:#ff8a3d; box-shadow:0 3px 8px rgba(0,0,0,.08); }
+  .card { background:#fff; border-radius:22px; padding:18px; box-shadow:0 8px 24px rgba(40,80,140,.14); margin-bottom:16px; }
+  .card h2 { font-size:17px; color:#123c6b; margin-bottom:12px; }
+  .sub-tabs { display:flex; gap:10px; margin-bottom:16px; }
+  .sub-tab { flex:1; padding:15px; border-radius:18px; border:none; font-size:17px; font-weight:800; cursor:pointer; background:#fff; color:#2f6fb8; box-shadow:0 5px 14px rgba(0,0,0,.1); }
+  .sub-tab.active-c { background:linear-gradient(135deg,#7c5cff,#a18cd1); color:#fff; }
+  .sub-tab.active-m { background:linear-gradient(135deg,#43c98a,#2f9bb8); color:#fff; }
+  .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .mode-btn { border:none; border-radius:18px; padding:15px 12px; cursor:pointer; color:#fff; font-size:15px; font-weight:700; text-align:left; box-shadow:0 6px 14px rgba(0,0,0,.12); }
+  .mode-btn:active { transform:scale(.96); }
+  .mode-btn .ic { font-size:26px; display:block; margin-bottom:6px; }
+  .mode-btn .desc { font-size:11px; font-weight:400; opacity:.92; margin-top:4px; line-height:1.4; }
+  .m1 { background:linear-gradient(135deg,#f6a4ec,#a18cd1); }
+  .m2 { background:linear-gradient(135deg,#84fab0,#8fd3f4); }
+  .m3 { background:linear-gradient(135deg,#ff9a9e,#fad0c4); }
+  .m4 { background:linear-gradient(135deg,#a1c4fd,#c2e9fb); }
+  .m5 { background:linear-gradient(135deg,#ffecd2,#fcb69f); color:#8a5a2b; grid-column:1 / -1; }
+  .mc1 { background:linear-gradient(135deg,#43c98a,#8fd3f4); }
+  .mc2 { background:linear-gradient(135deg,#f6a4ec,#a18cd1); }
+  .unit-list { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .grp-label { font-size:13px; font-weight:700; color:#2f6fb8; margin:8px 0 6px; }
+  .unit-chip { border:2px solid #cfe3f7; background:#f4f9ff; color:#2a5580; border-radius:14px; padding:9px 4px; font-size:12px; font-weight:700; cursor:pointer; text-align:center; transition:.15s; }
+  .unit-chip.active { background:#2f6fb8; color:#fff; border-color:#2f6fb8; }
+  .unit-chip .wcount { display:block; font-size:10px; font-weight:400; opacity:.7; margin-top:2px; }
+  .wrong-chip { background:#fff0f0; color:#e85a5a; border-color:#ffd0d0; }
+  .wrong-chip.active { background:#e85a5a; border-color:#e85a5a; color:#fff; }
+  .btn { border:none; border-radius:14px; padding:13px 20px; font-size:16px; font-weight:700; cursor:pointer; }
+  .btn:active { transform:scale(.96); }
+  .btn-primary { background:linear-gradient(135deg,#2f6fb8,#66a6ff); color:#fff; width:100%; padding:15px; font-size:18px; border-radius:16px; box-shadow:0 5px 14px rgba(47,111,184,.35); }
+  .btn-ghost { background:#eef6ff; color:#2f6fb8; }
+  .btn-green { background:#43c98a; color:#fff; }
+  .btn-red { background:#ff7a7a; color:#fff; }
+  .btn-sm { padding:8px 14px; font-size:13px; border-radius:10px; }
+  .game-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .back-btn { background:#fff; border:none; width:38px; height:38px; border-radius:50%; font-size:18px; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,.1); }
+  .progress-bar { flex:1; margin:0 12px; height:10px; background:#d8e9fb; border-radius:999px; overflow:hidden; }
+  .progress-bar > i { display:block; height:100%; background:linear-gradient(90deg,#2f6fb8,#8fd3f4); width:0%; transition:width .4s; }
+  .score-pill { background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; color:#2f6fb8; }
+  .qcard { background:#fff; border-radius:22px; padding:24px 16px; box-shadow:0 8px 24px rgba(40,80,140,.14); text-align:center; min-height:230px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .pinyin-big { font-size:36px; font-weight:800; color:#2f6fb8; margin-bottom:10px; letter-spacing:2px; }
+  .word-big { font-size:54px; font-weight:800; color:#333; margin-bottom:6px; }
+  .math-q { font-size:26px; font-weight:800; color:#1d5e8f; margin:8px 0; line-height:1.5; }
+  .q-title { font-size:18px; font-weight:800; color:#123c6b; margin-bottom:14px; }
+  .hint-text { font-size:13px; color:#aaa; margin-top:6px; }
+  .speak-btn { background:#eef6ff; border:none; border-radius:50%; width:50px; height:50px; font-size:24px; cursor:pointer; margin-top:8px; }
+  .py-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; width:100%; }
+  .py-opt { border:2px solid #cfe3f7; background:#f4f9ff; color:#2a5580; border-radius:16px; padding:16px; font-size:22px; font-weight:800; cursor:pointer; }
+  .py-opt:active { transform:scale(.97); }
+  .py-opt.right { background:#eafff4; border-color:#43c98a; color:#2a9d63; }
+  .py-opt.wrong { background:#fff0f0; border-color:#ff7a7a; color:#d44; }
+  .slots { display:flex; gap:8px; justify-content:center; margin:12px 0; flex-wrap:wrap; }
+  .slot { width:60px; height:60px; border:3px dashed #a9cbee; border-radius:14px; background:#fafdff; display:flex; align-items:center; justify-content:center; font-size:36px; font-weight:800; color:#123c6b; cursor:pointer; }
+  .slot.filled { border-style:solid; border-color:#2f6fb8; background:#eef6ff; }
+  .char-pool { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px; }
+  .char-tile { width:56px; height:56px; border:2px solid #cfe3f7; border-radius:14px; background:#f4f9ff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; color:#2a5580; cursor:pointer; }
+  .char-tile:active { transform:scale(.95); }
+  .char-tile.used { opacity:.25; pointer-events:none; }
+  .feedback { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50; pointer-events:none; }
+  .feedback.show { display:flex; animation:fbIn .3s; }
+  @keyframes fbIn { from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;} }
+  .fb-box { background:#fff; border-radius:26px; padding:26px 34px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,.25); pointer-events:auto; max-width:86%; }
+  .fb-emoji { font-size:60px; }
+  .fb-text { font-size:21px; font-weight:800; margin-top:6px; }
+  .fb-answer { font-size:16px; color:#888; margin-top:8px; line-height:1.5; }
+  .dict-area { display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .big-speak { width:88px; height:88px; border-radius:50%; border:none; background:linear-gradient(135deg,#a1c4fd,#c2e9fb); font-size:42px; cursor:pointer; }
+  .reveal-word { font-size:42px; font-weight:800; letter-spacing:5px; }
+  .reveal-py { font-size:20px; color:#2f6fb8; margin-top:6px; }
+  .row-btns { display:flex; gap:12px; margin-top:8px; width:100%; }
+  .row-btns .btn { flex:1; }
+  .result-card { text-align:center; padding:26px 18px; }
+  .result-emoji { font-size:70px; }
+  .result-title { font-size:24px; font-weight:800; color:#123c6b; margin:8px 0; }
+  .big-score { font-size:48px; font-weight:800; color:#ff8a3d; }
+  .star-row { font-size:32px; margin:8px 0; letter-spacing:6px; }
+  .wrong-list { text-align:left; margin-top:12px; max-height:200px; overflow-y:auto; }
+  .wrong-item { background:#fff5f5; border-radius:12px; padding:9px 13px; margin-bottom:8px; font-size:16px; font-weight:700; color:#d44; }
+  .wl-filter { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .wl-tab { padding:7px 13px; border-radius:999px; background:#eef6ff; color:#2f6fb8; font-size:13px; font-weight:700; cursor:pointer; border:none; }
+  .wl-tab.active { background:#2f6fb8; color:#fff; }
+  .lesson-block { margin-bottom:16px; }
+  .lesson-title { font-size:14px; font-weight:700; color:#2f6fb8; margin-bottom:8px; }
+  .word-chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .word-chip { background:#f4f9ff; border:1px solid #cfe3f7; border-radius:10px; padding:7px 11px; cursor:pointer; text-align:center; }
+  .word-chip .wc-w { font-size:20px; font-weight:700; color:#123c6b; }
+  .word-chip .wc-p { font-size:12px; color:#8aaccd; margin-top:2px; }
+  .hidden { display:none !important; }
+  .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:rgba(20,50,90,.92); color:#fff; padding:10px 20px; border-radius:14px; font-size:14px; z-index:100; opacity:0; transition:opacity .3s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="home">
+    <div class="topbar">
+      <div class="brand"><span class="logo">🎒</span>
+        <div><h1>三年级期末全套刷题</h1><div class="sub">三年级上册 · 语文+数学 · 2025新版教材</div></div>
+      </div>
+      <div class="stat-chip" id="homeStars">⭐ 0</div>
+    </div>
+    <div class="sub-tabs">
+      <button class="sub-tab active-c" id="tabCh">📖 语文闯关</button>
+      <button class="sub-tab" id="tabMath">🔢 数学闯关</button>
+    </div>
+    <div class="card"><h2>🎮 选择闯关模式</h2><div class="mode-grid" id="modeGrid"></div></div>
+    <div class="card"><h2>📂 选择范围（可多选）</h2><div id="rangeArea"></div></div>
+    <button class="btn btn-primary" id="startBtn">🚀 开始闯关</button>
+    <div class="card" style="margin-top:16px;">
+      <h2>📊 我的战绩</h2>
+      <div style="display:flex; justify-content:space-around; text-align:center;">
+        <div><div style="font-size:28px;font-weight:800;color:#2f6fb8;" id="statMastered">0</div><div style="font-size:12px;color:#999;">已掌握</div></div>
+        <div><div style="font-size:28px;font-weight:800;color:#ff8a3d;" id="statStars">0</div><div style="font-size:12px;color:#999;">累计星星</div></div>
+        <div><div style="font-size:28px;font-weight:800;color:#e85a5a;" id="statWrong">0</div><div style="font-size:12px;color:#999;">错题本</div></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:14px;width:100%;" id="openWrong">📒 打开错题本重练</button>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="game-head">
+      <button class="back-btn" id="backBtn">←</button>
+      <div class="progress-bar"><i id="progBar"></i></div>
+      <div class="score-pill"><span id="curScore">0</span>分</div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card result-card">
+      <div class="result-emoji" id="resEmoji">🎉</div>
+      <div class="result-title" id="resTitle">闯关完成！</div>
+      <div class="big-score" id="resScore">0</div>
+      <div class="star-row" id="resStars">⭐⭐⭐</div>
+      <div id="resWrongWrap" class="hidden">
+        <h2 style="text-align:left;">❌ 本轮错题（已加入错题本）</h2>
+        <div class="wrong-list" id="resWrongList"></div>
+        <button class="btn btn-red" id="retryWrongBtn" style="margin-top:12px;width:100%;">🔁 只练这些错题</button>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="btn btn-primary" id="againBtn" style="flex:1;">再来一轮</button>
+        <button class="btn btn-ghost" id="homeBtn" style="flex:1;">回首页</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wordlist" class="hidden">
+    <div class="topbar">
+      <button class="back-btn" id="wlBack">←</button>
+      <h1 style="font-size:18px;color:#123c6b;">📖 词语总表（点击听读）</h1>
+      <div style="width:38px;"></div>
+    </div>
+    <div class="card"><div class="wl-filter" id="wlFilter"></div><div id="wlContent"></div></div>
+  </div>
+</div>
+<div class="feedback" id="feedback"><div class="fb-box">
+  <div class="fb-emoji" id="fbEmoji">✨</div><div class="fb-text" id="fbText">答对啦！</div><div class="fb-answer" id="fbAnswer"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============== 数学出题引擎 ============== */
+function rnd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function pick(arr,n){ return shuffle(arr).slice(0,n); }
+function mkNumOpts(ans){
+  const set=new Set([ans]); const cand=[ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,ans+100,ans-100];
+  const opts=[];
+  for(const c of shuffle(cand)){ if(opts.length>=3) break; if(c>=0 && !set.has(c)){ opts.push(c); set.add(c); } }
+  while(opts.length<3){ const c=ans+rnd(3,20); if(!set.has(c)){ opts.push(c); set.add(c); } }
+  const all=shuffle([ans,...opts]);
+  return {opts:all, a:all.indexOf(ans)};
+}
+const CALC_GENS = [
+  {name:"整十数加减法", gen(){ const a=rnd(3,60)*10,b=rnd(2,30)*10; if(Math.random()<0.5){ const m=mkNumOpts(a+b); return {kind:'math',calc:true,q:`${a} + ${b} = ?`,opts:m.opts,a:m.a}; } const hi=Math.max(a,b),lo=Math.min(a,b); const m=mkNumOpts(hi-lo); return {kind:'math',calc:true,q:`${hi} - ${lo} = ?`,opts:m.opts,a:m.a}; }},
+  {name:"三位数加减法", gen(){ const a=rnd(200,700),b=rnd(100,299); if(Math.random()<0.5){ const m=mkNumOpts(a+b); return {kind:'math',calc:true,q:`${a} + ${b} = ?`,opts:m.opts,a:m.a}; } const m=mkNumOpts(a-b); return {kind:'math',calc:true,q:`${a} - ${b} = ?`,opts:m.opts,a:m.a}; }},
+  {name:"多位数乘一位数口算", gen(){ const a=rnd(2,9),b=rnd(2,9)*(Math.random()<0.6?10:100); const m=mkNumOpts(a*b); return {kind:'math',calc:true,q:`${b} × ${a} = ?`,opts:m.opts,a:m.a}; }},
+  {name:"表内乘法热身", gen(){ const a=rnd(2,9),b=rnd(2,9); const m=mkNumOpts(a*b); return {kind:'math',calc:true,q:`${a} × ${b} = ?`,opts:m.opts,a:m.a}; }}
+];
+const CONCEPT_GENS = [
+  {name:"时·分·秒", gen(){ const t=pick([
+    ()=>{const m=mkNumOpts(60);return {kind:'math',q:'1 时 = （　）分',opts:m.opts,a:m.a};},
+    ()=>{const m=mkNumOpts(60);return {kind:'math',q:'1 分 = （　）秒',opts:m.opts,a:m.a};},
+    ()=>{const opts=shuffle(['秒','分','时','天']);return {kind:'math',q:'小明跑 50 米大约用了 12（　）。',opts,a:opts.indexOf('秒')};},
+    ()=>{const m=mkNumOpts(60);return {kind:'math',q:'秒针走一圈，分针正好走（　）小格。',opts:m.opts,a:m.a};},
+    ()=>{const m=mkNumOpts(3);return {kind:'math',q:'时针从数字 3 走到数字 6，经过了（　）时。',opts:m.opts,a:m.a};}
+  ],1)[0]; return t(); }},
+  {name:"测量（长度·质量）", gen(){ const t=pick([
+    ()=>{const m=mkNumOpts(1000);return {kind:'math',q:'1 千米 = （　）米',opts:m.opts,a:m.a};},
+    ()=>{const m=mkNumOpts(1000);return {kind:'math',q:'1 吨 = （　）千克',opts:m.opts,a:m.a};},
+    ()=>{const m=mkNumOpts(10);return {kind:'math',q:'1 分米 = （　）厘米',opts:m.opts,a:m.a};},
+    ()=>{const m=mkNumOpts(10);return {kind:'math',q:'1 厘米 = （　）毫米',opts:m.opts,a:m.a};},
+    ()=>{const opts=shuffle(['吨','千克','米','分']);return {kind:'math',q:'一辆卡车的载重约 3（　）。',opts,a:opts.indexOf('吨')};},
+    ()=>{const opts=shuffle(['毫米','厘米','分米','米']);return {kind:'math',q:'数学书的厚度约 8（　）。',opts,a:opts.indexOf('毫米')};},
+    ()=>{const opts=shuffle(['厘米','分米','毫米','米']);return {kind:'math',q:'小红的身高约 130（　）。',opts,a:opts.indexOf('厘米')};}
+  ],1)[0]; return t(); }},
+  {name:"倍的认识", gen(){ const a=rnd(2,6),b=rnd(2,5); const m=mkNumOpts(a*b); return {kind:'math',q:`果园里有 ${a} 棵桃树，梨树的棵数是桃树的 ${b} 倍，梨树有（　）棵。`,opts:m.opts,a:m.a,note:`${a}×${b}=${a*b}（棵）`}; }},
+  {name:"周长", gen(){ if(Math.random()<0.5){ const l=rnd(5,9),w=rnd(2,l-1); const ans=2*(l+w); const opts=[]; [ans,l*w,l+w,2*l+w].forEach(v=>{ if(!opts.includes(v))opts.push(v); }); let pad=1; while(opts.length<4){ const v=ans+pad; if(!opts.includes(v))opts.push(v); pad++; } const all=shuffle(opts); return {kind:'math',q:`一个长方形长 ${l} 厘米、宽 ${w} 厘米，它的周长是（　）厘米。`,opts:all,a:all.indexOf(ans),note:`(${l}+${w})×2=${ans}（厘米）`}; } const s=rnd(3,9); const ans=4*s; const opts=[]; [ans,s===4?s*s-1:s*s,2*s,4*s+1].forEach(v=>{ if(!opts.includes(v))opts.push(v); }); let pad=1; while(opts.length<4){ const v=ans+pad; if(!opts.includes(v))opts.push(v); pad++; } const all=shuffle(opts); return {kind:'math',q:`一个正方形的边长是 ${s} 厘米，它的周长是（　）厘米。`,opts:all,a:all.indexOf(ans),note:`${s}×4=${ans}（厘米）`}; }},
+  {name:"分数的初步认识", gen(){ const t=pick([
+    ()=>{const n=rnd(5,9);const opts=shuffle([`1/${n}`,`1/${n-1}`,`1/${n+1}`,`${n}/${n}`]);return {kind:'math',q:`把一块蛋糕平均分成 ${n} 份，每份是它的（　）。`,opts,a:opts.indexOf(`1/${n}`)};},
+    ()=>{const n=rnd(4,9),k=rnd(1,n-1);const m=mkNumOpts(k);return {kind:'math',q:`${k}/${n} 里面有（　）个 1/${n}。`,opts:m.opts,a:m.a};},
+    ()=>{const n=rnd(5,8),k=rnd(1,n-2);const opts=shuffle([`${k}/${n}`,`1/${n}`,`1/${n-1}`,`${n}/${n}`]);return {kind:'math',q:`把一张纸平均分成 ${n} 份，其中的 ${k} 份是它的（　）。`,opts,a:opts.indexOf(`${k}/${n}`)};}
+  ],1)[0]; return t(); }},
+  {name:"万以内加减应用", gen(){ const a=rnd(100,180),b=rnd(30,70); const m=mkNumOpts(a-b); return {kind:'math',q:`一本书 ${a} 页，看了 ${b} 页，还剩（　）页没有看。`,opts:m.opts,a:m.a,note:`${a}-${b}=${a-b}（页）`}; }},
+  {name:"乘法应用", gen(){ const a=rnd(11,24),b=rnd(3,6); const m=mkNumOpts(a*b); return {kind:'math',q:`每箱牛奶有 ${a} 瓶，${b} 箱一共有（　）瓶。`,opts:m.opts,a:m.a,note:`${a}×${b}=${a*b}（瓶）`}; }}
+];
+
+/* ============== 语文字词库（统编版三年级上册·2025新修订教材词语表·250词） ============== */
+const UNITS = [
+  { name:"第一单元", lessons:[
+    { title:"1 大青树下的小学", words:[
+      ["山坡","shān pō"],["学校","xué xiào"],["飘扬","piāo yáng"],["课文","kè wén"],
+      ["声音","shēng yīn"],["招引","zhāo yǐn"],["热闹","rè nào"],["古老","gǔ lǎo"],
+      ["粗壮","cū zhuàng"],["枝干","zhī gàn"],["洁白","jié bái"]
+    ]},
+    { title:"2 花的学校", words:[
+      ["轰响","hōng xiǎng"],["阵雨","zhèn yǔ"],["湿润","shī rùn"],["风笛","fēng dí"],
+      ["狂欢","kuáng huān"],["觉得","jué de"],["功课","gōng kè"],["放学","fàng xué"],
+      ["老师","lǎo shī"],["急急忙忙","jí jí máng máng"]
+    ]}
+  ]},
+  { name:"第二单元", lessons:[
+    { title:"5 铺满金色巴掌的水泥道", words:[
+      ["秋风","qiū fēng"],["放晴","fàng qíng"],["明朗","míng lǎng"],["地面","dì miàn"],
+      ["亮晶晶","liàng jīng jīng"],["落叶","luò yè"],["图案","tú àn"],["闪闪发光","shǎn shǎn fā guāng"],
+      ["尽头","jìn tóu"],["排列","pái liè"],["规则","guī zé"],["凌乱","líng luàn"],
+      ["歌唱","gē chàng"],["迟到","chí dào"]
+    ]},
+    { title:"6 秋天的雨", words:[
+      ["秋天","qiū tiān"],["清凉","qīng liáng"],["炎热","yán rè"],["枫树","fēng shù"],
+      ["邮票","yóu piào"],["凉爽","liáng shuǎng"],["果树","guǒ shù"],["菊花","jú huā"],
+      ["仙子","xiān zǐ"],["频频","pín pín"],["气味","qì wèi"],["香甜","xiāng tián"],
+      ["松果","sōng guǒ"],["丰收","fēng shōu"]
+    ]}
+  ]},
+  { name:"第三单元", lessons:[
+    { title:"8 总也倒不了的老屋", words:[
+      ["门板","mén bǎn"],["准备","zhǔn bèi"],["旁边","páng biān"],["暴风雨","bào fēng yǔ"],
+      ["安心","ān xīn"],["低头","dī tóu"],["吃力","chī lì"],["再见","zài jiàn"],
+      ["母鸡","mǔ jī"],["注意","zhù yì"],["屋子","wū zi"],["漂亮","piào liang"],
+      ["意思","yì si"],["因此","yīn cǐ"]
+    ]},
+    { title:"语文园地三", words:[
+      ["恒心","héng xīn"],["神圣","shén shèng"],["萌发","méng fā"],["妥当","tuǒ dàng"],
+      ["车轴","chē zhóu"],["阁楼","gé lóu"],["培植","péi zhí"],["厘米","lí mǐ"]
+    ]}
+  ]},
+  { name:"第四单元", lessons:[
+    { title:"11 宝葫芦的秘密（节选）", words:[
+      ["葫芦","hú lu"],["声明","shēng míng"],["神仙","shén xiān"],["普通","pǔ tōng"],
+      ["让步","ràng bù"],["条件","tiáo jiàn"],["指甲","zhǐ jia"],["得到","dé dào"],
+      ["衣服","yī fú"],["所以","suǒ yǐ"],["要是","yào shi"],["可怜","kě lián"],
+      ["最好","zuì hǎo"],["科学","kē xué"]
+    ]},
+    { title:"12 在牛肚子里旅行", words:[
+      ["旅行","lǚ xíng"],["要好","yào hǎo"],["答应","dā ying"],["做梦","zuò mèng"],
+      ["来得及","lái de jí"],["救命","jiù mìng"],["大吃一惊","dà chī yì jīng"],["尾巴","wěi ba"],
+      ["牙齿","yá chǐ"],["肚皮","dù pí"],["食物","shí wù"],["消化","xiāo huà"],
+      ["当然","dāng rán"],["刚才","gāng cái"],["知觉","zhī jué"],["光亮","guāng liàng"]
+    ]},
+    { title:"语文园地四", words:[
+      ["申请","shēn qǐng"],["介绍","jiè shào"],["主旨","zhǔ zhǐ"],["占领","zhàn lǐng"],["乏力","fá lì"]
+    ]}
+  ]},
+  { name:"第五单元", lessons:[
+    { title:"14 搭船的鸟", words:[
+      ["母亲","mǔ qīn"],["外祖父","wài zǔ fù"],["船夫","chuán fū"],["羽毛","yǔ máo"],
+      ["翠绿","cuì lǜ"],["静悄悄","jìng qiāo qiāo"],["翠鸟","cuì niǎo"],["捕鱼","bǔ yú"]
+    ]},
+    { title:"15 金色的草地", words:[
+      ["草地","cǎo dì"],["蒲公英","pú gōng yīng"],["盛开","shèng kāi"],["玩耍","wán shuǎ"],
+      ["一本正经","yì běn zhèng jīng"],["使劲","shǐ jìn"],["钓鱼","diào yú"],["观察","guān chá"],
+      ["合拢","hé lǒng"],["张开","zhāng kāi"],["喜爱","xǐ ài"]
+    ]}
+  ]},
+  { name:"第六单元", lessons:[
+    { title:"16 富饶的西沙群岛", words:[
+      ["风景","fēng jǐng"],["优美","yōu měi"],["物产","wù chǎn"],["交错","jiāo cuò"],
+      ["岩石","yán shí"],["鹿角","lù jiǎo"],["成群结队","chéng qún jié duì"],["布满","bù mǎn"],
+      ["条纹","tiáo wén"],["周身","zhōu shēn"],["皮球","pí qiú"],["茂密","mào mì"],
+      ["肥料","féi liào"],["祖国","zǔ guó"],["事业","shì yè"],["发展","fā zhǎn"]
+    ]},
+    { title:"17 海滨小城", words:[
+      ["海滨","hǎi bīn"],["街道","jiē dào"],["交界","jiāo jiè"],["水平线","shuǐ píng xiàn"],
+      ["机帆船","jī fān chuán"],["来来往往","lái lái wǎng wǎng"],["朝阳","zhāo yáng"],["渔民","yú mín"],
+      ["贝壳","bèi ké"],["理睬","lǐ cǎi"],["汽笛","qì dí"],["出海","chū hǎi"],
+      ["银光闪闪","yín guāng shǎn shǎn"],["庭院","tíng yuàn"],["散发","sàn fā"],["打扫","dǎ sǎo"],["干净","gān jìng"]
+    ]},
+    { title:"18 美丽的小兴安岭", words:[
+      ["东北","dōng běi"],["密密层层","mì mì céng céng"],["严严实实","yán yán shí shí"],["视线","shì xiàn"],
+      ["山谷","shān gǔ"],["起来","qǐ lái"],["照射","zhào shè"],["各种各样","gè zhǒng gè yàng"],
+      ["花坛","huā tán"],["显得","xiǎn de"],["苍翠","cāng cuì"],["药材","yào cái"],
+      ["捕捉","bǔ zhuō"],["野兔","yě tù"],["景色","jǐng sè"],["宝库","bǎo kù"]
+    ]}
+  ]},
+  { name:"第七单元", lessons:[
+    { title:"21 大自然的声音", words:[
+      ["大自然","dà zì rán"],["美妙","měi miào"],["音乐家","yīn yuè jiā"],["手风琴","shǒu fēng qín"],
+      ["歌手","gē shǒu"],["感受","gǎn shòu"],["温柔","wēn róu"],["合奏","hé zòu"],
+      ["充满","chōng mǎn"],["威力","wēi lì"],["乐器","yuè qì"],["屋顶","wū dǐng"],
+      ["河流","hé liú"],["轻快","qīng kuài"],["合唱","hé chàng"],["水塘","shuǐ táng"]
+    ]},
+    { title:"22 读不完的大书", words:[
+      ["昆虫","kūn chóng"],["万物","wàn wù"],["沉思","chén sī"],["搬家","bān jiā"],
+      ["井然有序","jǐng rán yǒu xù"],["精神","jīng shén"],["植物","zhí wù"],["千姿百态","qiān zī bǎi tài"],
+      ["鲜美","xiān měi"],["池塘","chí táng"],["秋高气爽","qiū gāo qì shuǎng"],["倒映","dào yìng"],
+      ["游玩","yóu wán"],["画册","huà cè"],["无穷","wú qióng"],["奥秘","ào mì"],["无尽","wú jìn"]
+    ]},
+    { title:"语文园地七", words:[
+      ["田螺","tián luó"],["螃蟹","páng xiè"],["鲤鱼","lǐ yú"],["鲫鱼","jì yú"],["鲨鱼","shā yú"]
+    ]}
+  ]},
+  { name:"第八单元", lessons:[
+    { title:"24 一定要争气", words:[
+      ["生物","shēng wù"],["从事","cóng shì"],["成就","chéng jiù"],["学期","xué qī"],
+      ["考试","kǎo shì"],["平均","píng jūn"],["再三","zài sān"],["同意","tóng yì"],
+      ["难得","nán dé"],["值班","zhí bān"],["努力","nǔ lì"],["满分","mǎn fēn"],
+      ["国家","guó jiā"],["地位","dì wèi"],["环节","huán jié"],["难度","nán dù"],
+      ["刻苦","kè kǔ"],["兴奋","xīng fèn"]
+    ]},
+    { title:"25 手术台就是阵地", words:[
+      ["手术台","shǒu shù tái"],["阵地","zhèn dì"],["战斗","zhàn dòu"],["打响","dǎ xiǎng"],
+      ["当头一棒","dāng tóu yí bàng"],["伤员","shāng yuán"],["陆续","lù xù"],["血丝","xuè sī"],
+      ["匆匆","cōng cōng"],["医生","yī shēng"],["转告","zhuǎn gào"],["赶忙","gǎn máng"],
+      ["迅速","xùn sù"],["争分夺秒","zhēng fēn duó miǎo"],["连续","lián xù"]
+    ]},
+    { title:"语文园地八", words:[
+      ["怒目圆睁","nù mù yuán zhēng"],["眨眼","zhǎ yǎn"],["眼眶","yǎn kuàng"],
+      ["目瞪口呆","mù dèng kǒu dāi"],["耳闻目睹","ěr wén mù dǔ"]
+    ]}
+  ]}
+];
+const ALL_WORDS = [];
+UNITS.forEach((u,ui)=>u.lessons.forEach(l=>l.words.forEach(([w,p])=>{ ALL_WORDS.push({w,p,unit:ui}); })));
+const ALL_WCHARS = [...new Set(ALL_WORDS.flatMap(x=>x.w.split('')))];
+
+/* ============== 通用工具 ============== */
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
+function show(el){ el.classList.remove('hidden'); }
+function hide(el){ el.classList.add('hidden'); }
+let zhVoice=null;
+function loadVoices(){ const vs=speechSynthesis.getVoices(); zhVoice=vs.find(v=>/zh|Chinese/i.test(v.lang+' '+v.name))||vs.find(v=>v.lang.startsWith('zh'))||null; }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text, rate=0.8){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; if(zhVoice)u.voice=zhVoice; u.rate=rate; u.pitch=1.05; speechSynthesis.speak(u); }
+function speakMath(q){ speak(q.replace(/\+/g,'加').replace(/-/g,'减').replace(/×/g,'乘').replace(/= \?/g,'等于几').replace(/\?/g,'等于几').replace(/（　）/g,''),0.85); }
+
+/* ============== 存档 ============== */
+const STORE_KEY='g3_full_v1';
+function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||{}; }catch(e){ return {}; } }
+function saveStore(s){ localStorage.setItem(STORE_KEY,JSON.stringify(s)); }
+let store=loadStore(); store.stars=store.stars||0; store.mastered=store.mastered||{}; store.wrong=store.wrong||{};
+function flushStats(){ document.getElementById('homeStars').textContent='⭐ '+store.stars; document.getElementById('statStars').textContent=store.stars; document.getElementById('statMastered').textContent=Object.keys(store.mastered).length; document.getElementById('statWrong').textContent=Object.keys(store.wrong).length; }
+
+/* ============== 首页 ============== */
+let subject='chinese', mode='spell';
+const CH_MODES=[['spell','🧩','看拼音写词语','拼出课本词语，练"会写"','m1'],['pychoice','🔊','看词选拼音','看词语选读音，练标调','m2'],['dictation','🎧','听写闯关','听词语在纸上写','m3'],['wordlist','📖','词语总表（按课本逐课点读复习）','','m5']];
+const MA_MODES=[['mathcalc','⚡','口算快车','万以内加减·乘法口算','mc1'],['mathconcept','🧠','概念闯关','时分秒·测量·倍·周长·分数·应用题','mc2']];
+const selectedUnits=new Set(), selCalc=new Set(), selConcept=new Set();
+
+function renderHome(){
+  document.getElementById('tabCh').className='sub-tab'+(subject==='chinese'?' active-c':'');
+  document.getElementById('tabMath').className='sub-tab'+(subject==='math'?' active-m':'');
+  const mg=document.getElementById('modeGrid');
+  const modes=subject==='chinese'?CH_MODES:MA_MODES;
+  mg.innerHTML=modes.map(m=>`<button class="mode-btn ${m[4]||'m1'}" data-mode="${m[0]}"><span class="ic">${m[1]}</span>${m[2]}<span class="desc">${m[3]}</span></button>`).join('');
+  mg.querySelectorAll('.mode-btn').forEach(b=>{ b.onclick=()=>{ mode=b.dataset.mode; mg.querySelectorAll('.mode-btn').forEach(x=>x.style.outline=''); b.style.outline='3px solid #fff'; if(mode==='wordlist') openWordlist(); }; });
+  const def=mg.querySelector(`[data-mode="${mode}"]`); if(def) def.style.outline='3px solid #fff';
+  renderRange();
+}
+function chipCls(sel){ return 'unit-chip'+(sel?' active':''); }
+function unitWordCount(ui){ return UNITS[ui].lessons.reduce((s,l)=>s+l.words.length,0); }
+function renderRange(){
+  const area=document.getElementById('rangeArea');
+  if(subject==='chinese'){
+    let html='<div class="unit-list">';
+    html+=`<button class="${chipCls(selectedUnits.size===0)}" data-u="-1">全部<span class="wcount">${ALL_WORDS.length}词</span></button>`;
+    UNITS.forEach((u,i)=>{ html+=`<button class="${chipCls(selectedUnits.has(i))}" data-u="${i}">${u.name}<span class="wcount">${unitWordCount(i)}词</span></button>`; });
+    html+=`<button class="unit-chip wrong-chip ${selectedUnits.has('wrong')?'active':''}" data-u="wrong">📒错题本<span class="wcount">${Object.keys(store.wrong).length}</span></button></div>`;
+    area.innerHTML=html;
+    area.querySelectorAll('.unit-chip').forEach(b=>{ b.onclick=()=>{ const u=b.dataset.u; if(u==='-1')selectedUnits.clear(); else if(u==='wrong'){selectedUnits.clear();selectedUnits.add('wrong');} else {selectedUnits.delete('wrong'); const i=+u; selectedUnits.has(i)?selectedUnits.delete(i):selectedUnits.add(i);} renderRange(); }; });
+  } else {
+    const grp=(title,list,sel)=>`<div class="grp-label">${title}</div><div class="unit-list">`+list.map((g,i)=>`<button class="${chipCls(sel.has(i))}" data-g="${g.tag}-${i}">${g.name}<span class="wcount">题库</span></button>`).join('')+`</div>`;
+    area.innerHTML=grp('⚡ 口算类型',CALC_GENS.map(g=>({...g,tag:'c'})),selCalc)+grp('🧠 概念题型',CONCEPT_GENS.map(g=>({...g,tag:'t'})),selConcept);
+    area.querySelectorAll('.unit-chip[data-g]').forEach(b=>{ b.onclick=()=>{ const [t,i]=b.dataset.g.split('-'); const s=t==='c'?selCalc:selConcept; s.has(+i)?s.delete(+i):s.add(+i); renderRange(); }; });
+  }
+}
+function getWordPool(){
+  if(selectedUnits.has('wrong')){ const ks=Object.keys(store.wrong); return ALL_WORDS.filter(x=>ks.includes('词:'+x.w)); }
+  if(selectedUnits.size===0) return [...ALL_WORDS];
+  return ALL_WORDS.filter(x=>selectedUnits.has(x.unit));
+}
+
+/* ============== 导航/开始 ============== */
+let queue=[],qIdx=0,score=0,combo=0,wrongThisRound=[];
+function showScreen(id){ ['home','game','result','wordlist'].forEach(s=>{ const el=document.getElementById(s); if(s===id)show(el); else hide(el); }); window.scrollTo(0,0); }
+document.getElementById('tabCh').onclick=()=>{ subject='chinese'; if(!CH_MODES.find(m=>m[0]===mode)) mode='spell'; renderHome(); };
+document.getElementById('tabMath').onclick=()=>{ subject='math'; if(mode!=='mathcalc'&&mode!=='mathconcept') mode='mathcalc'; renderHome(); };
+document.getElementById('startBtn').onclick=startRound;
+function startRound(){
+  if(mode==='wordlist'){ openWordlist(); return; }
+  const n=15;
+  if(mode==='spell'){ const p=getWordPool(); queue=shuffle(p).slice(0,n).map(x=>({kind:'spell',w:x.w,p:x.p})); if(!queue.length){toast('这个范围没有词语哦');return;} }
+  else if(mode==='pychoice'){ const p=getWordPool(); queue=shuffle(p).slice(0,n).map(x=>({kind:'pychoice',w:x.w,p:x.p})); }
+  else if(mode==='dictation'){ const p=getWordPool(); queue=shuffle(p).slice(0,n).map(x=>({kind:'dictation',w:x.w,p:x.p})); }
+  else if(mode==='mathcalc'){ const gs=selCalc.size?[...selCalc].map(i=>CALC_GENS[i]):CALC_GENS; queue=[]; for(let i=0;i<10;i++){ queue.push(pick(gs,1)[0].gen()); } }
+  else if(mode==='mathconcept'){ const gs=selConcept.size?[...selConcept].map(i=>CONCEPT_GENS[i]):CONCEPT_GENS; queue=[]; for(let i=0;i<10;i++){ queue.push(pick(gs,1)[0].gen()); } }
+  qIdx=0;score=0;combo=0;wrongThisRound=[]; showScreen('game'); renderQuestion();
+}
+document.getElementById('backBtn').onclick=()=>{ if(confirm('确定退出本轮吗？')) showScreen('home'); };
+document.getElementById('homeBtn').onclick=()=>{ showScreen('home'); flushStats(); renderHome(); };
+document.getElementById('againBtn').onclick=()=>startRound();
+
+/* ============== 出题 ============== */
+const qcard=document.getElementById('qcard');
+function renderQuestion(){
+  document.getElementById('progBar').style.width=Math.round(qIdx/queue.length*100)+'%';
+  document.getElementById('curScore').textContent=score;
+  const it=queue[qIdx];
+  if(it.kind==='spell')renderSpell(it); else if(it.kind==='pychoice')renderPyChoice(it); else if(it.kind==='dictation')renderDictation(it); else renderMath(it);
+}
+function renderSpell(it){
+  const chars=[...it.w];
+  const distractors=pick(ALL_WCHARS.filter(c=>!chars.includes(c)),3);
+  const pool=shuffle([...chars,...distractors]);
+  let filled=[];
+  qcard.innerHTML=`<div class="q-title">看拼音，把词语拼出来</div><div class="pinyin-big">${it.p}</div><div class="slots" id="slots">${chars.map(()=>`<div class="slot"></div>`).join('')}</div><div class="char-pool" id="pool">${pool.map(c=>`<div class="char-tile" data-c="${c}">${c}</div>`).join('')}</div><div class="hint-text">点格子可以清掉后面填的字 · 点 🔊 听读音</div><button class="speak-btn" id="spBtn" style="margin-top:10px;">🔊</button>`;
+  document.getElementById('spBtn').onclick=()=>speak(it.w);
+  const slotEls=qcard.querySelectorAll('.slot'), poolEls=qcard.querySelectorAll('.char-tile');
+  function draw(){ slotEls.forEach((s,i)=>{ const idx=filled[i]; s.textContent=idx!==undefined?pool[idx]:''; s.classList.toggle('filled',idx!==undefined); }); poolEls.forEach((t,ti)=>t.classList.toggle('used',filled.includes(ti))); }
+  slotEls.forEach((s,i)=>{ s.onclick=()=>{ if(i<filled.length){ filled=filled.slice(0,i); draw(); } }; });
+  poolEls.forEach((t,ti)=>{ t.onclick=()=>{ if(filled.length>=chars.length)return; filled.push(ti); draw(); if(filled.length===chars.length){ const ans=filled.map(x=>pool[x]).join(''); setTimeout(()=>{ ans===it.w?onCorrect(it):onWrong(it); },250); } }; });
+  draw();
+}
+function makePinyinDistractors(ans){
+  const base=stripTone(ans); const set=new Set([ans]); const out=[];
+  const all=ALL_WORDS.map(x=>x.p);
+  for(const p of shuffle(all)){ if(out.length>=1)break; if(!set.has(p)&&stripTone(p)===base){ out.push(p); set.add(p); } }
+  for(const p of shuffle(all)){ if(out.length>=2)break; if(!set.has(p)&&p!==ans&&stripTone(p)!==base&&stripTone(p)[0]===base[0]){ out.push(p); set.add(p); } }
+  for(const p of shuffle(all)){ if(out.length>=3)break; if(!set.has(p)){ out.push(p); set.add(p); } }
+  return shuffle([ans,...out]);
+}
+function renderPyChoice(it){
+  const opts=makePinyinDistractors(it.p);
+  qcard.innerHTML=`<div class="word-big">${it.w}</div><div class="hint-text">选出正确的读音</div><button class="speak-btn" id="hearBtn">🔊</button><div class="py-options">${opts.map(p=>`<button class="py-opt" data-p="${p}">${p}</button>`).join('')}</div>`;
+  document.getElementById('hearBtn').onclick=()=>speak(it.w);
+  let locked=false;
+  qcard.querySelectorAll('.py-opt').forEach(b=>{ b.onclick=()=>{ if(locked)return; locked=true; if(b.dataset.p===it.p){ b.classList.add('right'); onCorrect(it); } else { b.classList.add('wrong'); qcard.querySelectorAll('.py-opt').forEach(x=>{ if(x.dataset.p===it.p)x.classList.add('right'); }); onWrong(it); } }; });
+}
+function renderDictation(it){
+  qcard.innerHTML=`<div class="dict-area"><button class="big-speak" id="dictSpeak">🔊</button><div class="hint-text">听词语，在纸上写下来<br>写完点"我写好了"核对</div><button class="btn btn-ghost btn-sm" id="dictSlow">🐢 慢一点读</button><div id="dictReveal" class="hidden"><div class="reveal-word">${it.w}</div><div class="reveal-py">${it.p}</div></div><div class="row-btns" id="dictRow"><button class="btn btn-ghost" id="showAnsBtn">👀 我写好了，看答案</button></div><div class="row-btns hidden" id="checkRow"><button class="btn btn-green" data-r="1">✅ 写对了</button><button class="btn btn-red" data-r="0">❌ 写错了</button></div></div>`;
+  document.getElementById('dictSpeak').onclick=()=>speak(it.w,0.8);
+  document.getElementById('dictSlow').onclick=()=>speak(it.w,0.55);
+  setTimeout(()=>speak(it.w,0.8),300);
+  document.getElementById('showAnsBtn').onclick=()=>{ show(document.getElementById('dictReveal')); hide(document.getElementById('dictRow')); show(document.getElementById('checkRow')); speak(it.w); };
+  document.getElementById('checkRow').querySelectorAll('button').forEach(b=>{ b.onclick=()=>{ b.dataset.r==='1'?onCorrect(it):onWrong(it); }; });
+}
+function renderMath(it){
+  qcard.innerHTML=`<div class="q-title">${it.calc?'⚡ 口算时间':'🧠 动动小脑筋'}</div><div class="math-q">${it.q}</div><button class="speak-btn" id="mSpeak">🔊</button><div class="py-options" style="grid-template-columns:1fr 1fr;">${it.opts.map((o,i)=>`<button class="py-opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  document.getElementById('mSpeak').onclick=()=>speakMath(it.q);
+  let locked=false;
+  qcard.querySelectorAll('.py-opt').forEach(b=>{ b.onclick=()=>{ if(locked)return; locked=true; if(+b.dataset.i===it.a){ b.classList.add('right'); onCorrect(it); } else { b.classList.add('wrong'); qcard.querySelectorAll('.py-opt').forEach(x=>{ if(+x.dataset.i===it.a)x.classList.add('right'); }); onWrong(it); } }; });
+}
+/* 音调归一（拼音干扰项用） */
+const TONE_MAP = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'ü','ǘ':'ü','ǚ':'ü','ǜ':'ü'};
+function stripTone(p){ return p.split('').map(ch=>TONE_MAP[ch]||ch).join(''); }
+
+/* ============== 判定/结算 ============== */
+function wrongKey(it){ return it.kind==='dictation'?'词:'+it.w : it.kind==='math'?'数:'+it.q : '词:'+it.w; }
+function answerText(it){ return it.kind==='math'?`${it.opts[it.a]}${it.note?'　'+it.note:''}` : `${it.w}（${it.p}）`; }
+function onCorrect(it){
+  combo++; const gain=10+(combo>1?Math.min(combo-1,5)*2:0); score+=gain; store.stars++;
+  const k=wrongKey(it); store.mastered[k]=(store.mastered[k]||0)+1;
+  if(store.wrong[k]&&store.mastered[k]>=3) delete store.wrong[k];
+  saveStore(store);
+  showFeedback(true,pick(['太棒了！','真厉害！','答对啦！','你真聪明！','继续加油！','完美！'],1)[0],`+${gain}分${combo>1?`  🔥${combo}连对!`:''}`,it);
+  setTimeout(()=>{ hideFeedback(); nextQuestion(); },900);
+}
+function onWrong(it){
+  combo=0; const k=wrongKey(it); store.wrong[k]=JSON.parse(JSON.stringify(it)); saveStore(store);
+  if(!wrongThisRound.find(x=>wrongKey(x)===k)) wrongThisRound.push(it);
+  showFeedback(false,'再想想～',`正确答案：${answerText(it)}`,it);
+  setTimeout(()=>{ hideFeedback(); nextQuestion(); },1500);
+}
+function nextQuestion(){ qIdx++; if(qIdx>=queue.length) finishRound(); else renderQuestion(); }
+const fb=document.getElementById('feedback');
+function showFeedback(ok,text,sub,it){
+  document.getElementById('fbEmoji').textContent=ok?pick(['🎉','⭐','✨','🌟','🥳'],1)[0]:'🤔';
+  document.getElementById('fbText').textContent=text;
+  document.getElementById('fbAnswer').textContent=sub;
+  fb.classList.add('show');
+  if(ok&&(it.w||it.c)) speak(it.w||it.c); else if(ok&&it.kind==='math') speakMath(it.q);
+}
+function hideFeedback(){ fb.classList.remove('show'); }
+function finishRound(){
+  showScreen('result');
+  const total=queue.length,right=total-wrongThisRound.length,pct=Math.round(right/total*100);
+  document.getElementById('resScore').textContent=score;
+  let emoji='🎉',title='闯关完成！',stars=3;
+  if(pct>=90){emoji='🏆';title='太厉害啦！';}
+  else if(pct>=70){emoji='😊';title='不错哦，继续加油！';stars=2;}
+  else if(pct>=50){emoji='💪';title='再练练，你能行！';stars=1;}
+  else {emoji='📚';title='别灰心，多练几遍！';stars=0;}
+  document.getElementById('resEmoji').textContent=emoji;
+  document.getElementById('resTitle').textContent=title;
+  document.getElementById('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  const wrap=document.getElementById('resWrongWrap');
+  if(wrongThisRound.length){
+    wrap.classList.remove('hidden');
+    document.getElementById('resWrongList').innerHTML=wrongThisRound.map(it=>`<div class="wrong-item">${answerText(it)}</div>`).join('');
+    document.getElementById('retryWrongBtn').onclick=()=>{ queue=shuffle([...wrongThisRound]); qIdx=0;score=0;combo=0;wrongThisRound=[]; showScreen('game'); renderQuestion(); };
+  } else wrap.classList.add('hidden');
+  store.stars+=stars; saveStore(store); flushStats();
+}
+document.getElementById('openWrong').onclick=()=>{
+  const ks=Object.keys(store.wrong);
+  if(!ks.length){ toast('错题本是空的，先去刷题吧！'); return; }
+  queue=shuffle(ks.map(k=>store.wrong[k])); qIdx=0;score=0;combo=0;wrongThisRound=[];
+  showScreen('game'); renderQuestion();
+};
+
+/* ============== 词语总表 ============== */
+function openWordlist(){
+  showScreen('wordlist');
+  const filter=document.getElementById('wlFilter');
+  let html='<button class="wl-tab active" data-i="-1">全部</button>';
+  UNITS.forEach((u,i)=>{ html+=`<button class="wl-tab" data-i="${i}">${u.name}</button>`; });
+  filter.innerHTML=html;
+  filter.querySelectorAll('.wl-tab').forEach(t=>{ t.onclick=()=>{ filter.querySelectorAll('.wl-tab').forEach(x=>x.classList.remove('active')); t.classList.add('active'); renderWL(+t.dataset.i); }; });
+  renderWL(-1);
+}
+function renderWL(ui){
+  const box=document.getElementById('wlContent');
+  const us=ui===-1?UNITS:[UNITS[ui]];
+  box.innerHTML=us.map(u=>`<div class="lesson-block">${u.lessons.map(l=>`<div class="lesson-title">📘 ${l.title}（${l.words.length}词）</div><div class="word-chips">${l.words.map(([w,p])=>`<div class="word-chip" onclick="speak('${w}')"><div class="wc-w">${w}</div><div class="wc-p">${p}</div></div>`).join('')}</div>`).join('')}</div>`).join('');
+}
+document.getElementById('wlBack').onclick=()=>showScreen('home');
+
+flushStats();
+renderHome();
+</script>
+</body>
+</html>
