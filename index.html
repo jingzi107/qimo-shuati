@@ -10,16 +10,17 @@
   .wrap { max-width:520px; margin:0 auto; }
   h1 { text-align:center; font-size:24px; color:#4a3b6b; margin-bottom:6px; }
   .sub { text-align:center; font-size:13px; color:#8a7aa8; margin-bottom:22px; }
-  .card { display:flex; align-items:center; gap:14px; background:#fff; border-radius:20px; padding:18px; margin-bottom:14px; text-decoration:none; box-shadow:0 6px 18px rgba(90,70,140,.12); }
+  .grade-label { font-size:14px; font-weight:800; color:#6a5a8a; margin:18px 4px 8px; display:flex; align-items:center; gap:6px; }
+  .grade-label::after { content:''; flex:1; height:1px; background:rgba(106,90,138,.18); }
+  .card { display:flex; align-items:center; gap:14px; background:#fff; border-radius:20px; padding:16px 18px; margin-bottom:12px; text-decoration:none; box-shadow:0 6px 18px rgba(90,70,140,.12); }
   .card:active { transform:scale(.98); }
-  .ic { font-size:36px; }
+  .ic { font-size:34px; }
   .t { flex:1; }
-  .t b { font-size:17px; color:#333; display:block; }
+  .t b { font-size:16px; color:#333; display:block; }
   .t span { font-size:12px; color:#999; margin-top:3px; display:block; line-height:1.5; }
   .arrow { color:#c9b8e8; font-size:20px; font-weight:800; }
-  .g1 { background:linear-gradient(90deg,#ffe9f6,#fff); }
-  .g2 { background:linear-gradient(90deg,#e8fff0,#fff); }
-  .g3 { background:linear-gradient(90deg,#e8f4ff,#fff); }
+  .yw { background:linear-gradient(90deg,#ffe9f6,#fff); }
+  .sx { background:linear-gradient(90deg,#e8fff0,#fff); }
   .g4 { background:linear-gradient(90deg,#f3e9ff,#fff); }
   .tip { text-align:center; font-size:12px; color:#b0a0c8; margin-top:18px; line-height:1.7; }
 </style>
@@ -27,33 +28,52 @@
 <body>
 <div class="wrap">
   <h1>🎒 期末刷题游戏中心</h1>
-  <div class="sub">语文 + 数学 · 点击卡片开始</div>
+  <div class="sub">单科练习 · 点击卡片开始</div>
 
-  <a class="card g1" href="一年级期末全套刷题（语文+数学）.html">
-    <span class="ic">📗</span>
-    <span class="t"><b>一年级全套</b><span>拼音闯关 + 字词听写 + 数学口算/概念</span></span>
+  <div class="grade-label">📗 一年级上册</div>
+  <a class="card yw" href="一年级语文刷题.html">
+    <span class="ic">📖</span>
+    <span class="t"><b>一年级语文</b><span>拼音闯关 · 看音选字 · 字词听写 · 识字表点读</span></span>
+    <span class="arrow">›</span>
+  </a>
+  <a class="card sx" href="一年级数学刷题.html">
+    <span class="ic">🔢</span>
+    <span class="t"><b>一年级数学</b><span>10以内/20以内口算 · 分与合 · 图形 · 应用题</span></span>
     <span class="arrow">›</span>
   </a>
 
-  <a class="card g2" href="二年级期末全套刷题（语文+数学）.html">
-    <span class="ic">📘</span>
-    <span class="t"><b>二年级全套</b><span>看拼音写词语 + 听写 + 乘法口诀/应用题</span></span>
+  <div class="grade-label">📘 二年级上册</div>
+  <a class="card yw" href="二年级语文刷题.html">
+    <span class="ic">📖</span>
+    <span class="t"><b>二年级语文</b><span>看拼音写词语 · 选拼音 · 听写 · 词语表点读</span></span>
+    <span class="arrow">›</span>
+  </a>
+  <a class="card sx" href="二年级数学刷题.html">
+    <span class="ic">🔢</span>
+    <span class="t"><b>二年级数学</b><span>100以内加减 · 表内乘法 · 单位 · 角 · 时间</span></span>
     <span class="arrow">›</span>
   </a>
 
-  <a class="card g3" href="三年级期末全套刷题（语文+数学）.html">
-    <span class="ic">📙</span>
-    <span class="t"><b>三年级全套</b><span>看拼音写词语 + 听写 + 万以内加减/周长</span></span>
+  <div class="grade-label">📙 三年级上册</div>
+  <a class="card yw" href="三年级语文刷题.html">
+    <span class="ic">📖</span>
+    <span class="t"><b>三年级语文</b><span>看拼音写词语 · 选拼音 · 听写 · 词语表点读</span></span>
+    <span class="arrow">›</span>
+  </a>
+  <a class="card sx" href="三年级数学刷题.html">
+    <span class="ic">🔢</span>
+    <span class="t"><b>三年级数学</b><span>万以内加减 · 乘法口算 · 周长 · 分数 · 应用题</span></span>
     <span class="arrow">›</span>
   </a>
 
+  <div class="grade-label">🧮 青岛版数学专项</div>
   <a class="card g4" href="青岛版数学刷题（1-3年级上册）.html">
-    <span class="ic">🧮</span>
-    <span class="t"><b>青岛版数学（一~三年级）</b><span>分类·排队·平均分·克千克吨·经过时间</span></span>
+    <span class="ic">🔷</span>
+    <span class="t"><b>青岛版数学（一~三年级）</b><span>分类·位置排队·乘法意义·平均分·克千克吨·经过时间</span></span>
     <span class="arrow">›</span>
   </a>
 
-  <div class="tip">⭐ 星星、错题本进度保存在各自设备上<br>📶 请保持与电脑连接同一个 WiFi</div>
+  <div class="tip">⭐ 星星、错题本进度保存在各自设备上<br>📶 需要网络才能打开本页</div>
 </div>
 </body>
 </html>
