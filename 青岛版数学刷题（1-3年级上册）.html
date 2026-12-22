@@ -70,8 +70,17 @@
   .toast { position:fixed; top:20px; left:50%; transform:translateX(-50%); background:rgba(60,40,90,.92); color:#fff; padding:10px 20px; border-radius:14px; font-size:14px; z-index:100; opacity:0; transition:opacity .3s; pointer-events:none; }
   .toast.show { opacity:1; }
 </style>
+<script>
+/* 兼容垫片：微信/QQ内置浏览器打开本地文件时localStorage可能被禁用，用内存模拟防止整页脚本崩溃 */
+try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); }catch(e){
+  var __mem={};
+  try{ Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:function(k){return (k in __mem)?__mem[k]:null;},setItem:function(k,v){__mem[k]=String(v);},removeItem:function(k){delete __mem[k];}}}); }catch(e2){}
+}
+if(/MicroMessenger|QQ\/|mqqbrowser/i.test(navigator.userAgent)){ window.addEventListener('DOMContentLoaded',function(){ var t=document.getElementById('wxTip'); if(t) t.style.display='block'; }); }
+</script>
 </head>
 <body>
+<div id="wxTip" style="display:none;background:#fff7e0;color:#a86b00;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;margin:0 0 10px;line-height:1.6;">⚠️ 在微信/QQ里直接打开，语音和进度存档会失效。请点右上角「···」→「在浏览器打开」，或用手机自带浏览器输入网址访问</div>
 <div class="app">
   <div id="home">
     <div class="topbar">
@@ -267,13 +276,13 @@ function hide(el){ el.classList.add('hidden'); }
 let zhVoice=null;
 function loadVoices(){ const vs=speechSynthesis.getVoices(); zhVoice=vs.find(v=>/zh|Chinese/i.test(v.lang+' '+v.name))||vs.find(v=>v.lang.startsWith('zh'))||null; }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
-function speak(text, rate=0.85){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; if(zhVoice)u.voice=zhVoice; u.rate=rate; speechSynthesis.speak(u); }
+function speak(text, rate=0.85){ if(!('speechSynthesis' in window)){ try{toast('🔇 当前浏览器不能朗读：请点右上角⋯用浏览器打开');}catch(e){} return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='zh-CN'; if(zhVoice)u.voice=zhVoice; u.rate=rate; speechSynthesis.speak(u); }catch(e){ try{toast('🔇 语音不可用：请用浏览器打开本页');}catch(e2){} } }
 function speakMath(q){ speak(q.replace(/\+/g,'加').replace(/-/g,'减').replace(/×/g,'乘').replace(/÷/g,'除以').replace(/= \?/g,'等于几').replace(/\?/g,'等于几').replace(/（　）/g,''),0.85); }
 
 /* ============== 存档 ============== */
 const STORE_KEY='qingdao_math_v1';
 function loadStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||{}; }catch(e){ return {}; } }
-function saveStore(s){ localStorage.setItem(STORE_KEY,JSON.stringify(s)); }
+function saveStore(s){ try{ localStorage.setItem(STORE_KEY,JSON.stringify(s)); }catch(e){} }
 let store=loadStore(); store.stars=store.stars||0; store.mastered=store.mastered||{}; store.wrong=store.wrong||{};
 function flushStats(){ document.getElementById('homeStars').textContent='⭐ '+store.stars; document.getElementById('statStars').textContent=store.stars; document.getElementById('statMastered').textContent=Object.keys(store.mastered).length; document.getElementById('statWrong').textContent=Object.keys(store.wrong).length; }
 
