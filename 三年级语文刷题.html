@@ -62,6 +62,8 @@
   .char-tile { width:56px; height:56px; border:2px solid #cfe3f7; border-radius:14px; background:#f4f9ff; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; color:#2a5580; cursor:pointer; }
   .char-tile:active { transform:scale(.95); }
   .char-tile.used { opacity:.25; pointer-events:none; }
+  .write-input { width:240px; max-width:82%; padding:14px 10px; border:3px dashed #a9cbee; border-radius:14px; background:#fafdff; font-size:42px; font-weight:800; color:#123c6b; text-align:center; outline:none; font-family:inherit; margin-top:12px; }
+  .write-input:focus { border-color:#2f6fb8; background:#eef6ff; }
   .feedback { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50; pointer-events:none; }
   .feedback.show { display:flex; animation:fbIn .3s; }
   @keyframes fbIn { from{transform:scale(.5); opacity:0;} to{transform:scale(1); opacity:1;} }
@@ -105,6 +107,7 @@ if(/MicroMessenger|QQ\/|mqqbrowser/i.test(navigator.userAgent)){ window.addEvent
 </script>
 </head>
 <body>
+<noscript><div style="background:#fff3cd;color:#856404;font-size:14px;font-weight:700;padding:12px 14px;border-radius:12px;margin:0 0 12px;line-height:1.7;">⚠️ 页面脚本未运行（微信/QQ预览模式会这样），按钮无法使用。请点右上角「···」→「在浏览器打开」，或用手机浏览器访问 <a href="https://jingzi107.github.io/qimo-shuati/">jingzi107.github.io/qimo-shuati</a></div></noscript>
 <div id="wxTip" style="display:none;background:#fff7e0;color:#a86b00;font-size:13px;font-weight:700;padding:9px 14px;border-radius:12px;margin:0 0 10px;line-height:1.6;">⚠️ 在微信/QQ里直接打开，语音和进度存档会失效。请点右上角「···」→「在浏览器打开」，或用手机自带浏览器输入网址访问</div>
 <div class="app">
   <div id="home">
@@ -170,7 +173,7 @@ if(/MicroMessenger|QQ\/|mqqbrowser/i.test(navigator.userAgent)){ window.addEvent
 <div class="toast" id="toast"></div>
 
 <script>
-/* ============== 语文字词库（统编版三年级上册·2025新修订教材词语表·250词） ============== */
+/* ============== 语文字词库（统编版三年级上册·2025新修订教材词语表·252词） ============== */
 const UNITS = [
   { name:"第一单元", lessons:[
     { title:"1 大青树下的小学", words:[
@@ -224,7 +227,7 @@ const UNITS = [
       ["当然","dāng rán"],["刚才","gāng cái"],["知觉","zhī jué"],["光亮","guāng liàng"]
     ]},
     { title:"语文园地四", words:[
-      ["申请","shēn qǐng"],["介绍","jiè shào"],["主旨","zhǔ zhǐ"],["占领","zhàn lǐng"],["乏力","fá lì"]
+      ["申请","shēn qǐng"],["介绍","jiè shào"],["祖宗","zǔ zōng"],["主旨","zhǔ zhǐ"],["占领","zhàn lǐng"],["乏力","fá lì"]
     ]}
   ]},
   { name:"第五单元", lessons:[
@@ -248,8 +251,8 @@ const UNITS = [
     { title:"17 海滨小城", words:[
       ["海滨","hǎi bīn"],["街道","jiē dào"],["交界","jiāo jiè"],["水平线","shuǐ píng xiàn"],
       ["机帆船","jī fān chuán"],["来来往往","lái lái wǎng wǎng"],["朝阳","zhāo yáng"],["渔民","yú mín"],
-      ["贝壳","bèi ké"],["理睬","lǐ cǎi"],["汽笛","qì dí"],["出海","chū hǎi"],
-      ["银光闪闪","yín guāng shǎn shǎn"],["庭院","tíng yuàn"],["散发","sàn fā"],["打扫","dǎ sǎo"],["干净","gān jìng"]
+      ["贝壳","bèi ké"],["汽笛","qì dí"],["出海","chū hǎi"],
+      ["银光闪闪","yín guāng shǎn shǎn"],["庭院","tíng yuàn"],["亚热带","yà rè dài"],["散发","sàn fā"],["打扫","dǎ sǎo"],["干净","gān jìng"]
     ]},
     { title:"18 美丽的小兴安岭", words:[
       ["东北","dōng běi"],["密密层层","mì mì céng céng"],["严严实实","yán yán shí shí"],["视线","shì xiàn"],
@@ -272,7 +275,7 @@ const UNITS = [
       ["游玩","yóu wán"],["画册","huà cè"],["无穷","wú qióng"],["奥秘","ào mì"],["无尽","wú jìn"]
     ]},
     { title:"语文园地七", words:[
-      ["田螺","tián luó"],["螃蟹","páng xiè"],["鲤鱼","lǐ yú"],["鲫鱼","jì yú"],["鲨鱼","shā yú"]
+      ["田螺","tián luó"],["蝌蚪","kē dǒu"],["螃蟹","páng xiè"],["鲤鱼","lǐ yú"],["鲫鱼","jì yú"],["鲨鱼","shā yú"]
     ]}
   ]},
   { name:"第八单元", lessons:[
@@ -376,16 +379,17 @@ function renderQuestion(){
 }
 function renderSpell(it){
   const chars=[...it.w];
-  const distractors=pick(ALL_WCHARS.filter(c=>!chars.includes(c)),3);
-  const pool=shuffle([...chars,...distractors]);
-  let filled=[];
-  qcard.innerHTML=`<div class="q-title">看拼音，把词语拼出来</div><div class="pinyin-big">${it.p}</div><div class="slots" id="slots">${chars.map(()=>`<div class="slot"></div>`).join('')}</div><div class="char-pool" id="pool">${pool.map(c=>`<div class="char-tile" data-c="${c}">${c}</div>`).join('')}</div><div class="hint-text">点格子可以清掉后面填的字 · 点 🔊 听读音</div><button class="speak-btn" id="spBtn" style="margin-top:10px;">🔊</button>`;
+  qcard.innerHTML=`<div class="q-title">看拼音，默写词语</div><div class="pinyin-big">${it.p}</div><input id="writeIn" class="write-input" type="text" autocomplete="off" autocapitalize="off" placeholder="在这里默写词语"><div class="hint-text">没有字词提示，用手机键盘直接写出来 · 点 🔊 听读音</div><button class="speak-btn" id="spBtn" style="margin-top:10px;">🔊</button>`;
   document.getElementById('spBtn').onclick=()=>speak(it.w);
-  const slotEls=qcard.querySelectorAll('.slot'), poolEls=qcard.querySelectorAll('.char-tile');
-  function draw(){ slotEls.forEach((s,i)=>{ const idx=filled[i]; s.textContent=idx!==undefined?pool[idx]:''; s.classList.toggle('filled',idx!==undefined); }); poolEls.forEach((t,ti)=>t.classList.toggle('used',filled.includes(ti))); }
-  slotEls.forEach((s,i)=>{ s.onclick=()=>{ if(i<filled.length){ filled=filled.slice(0,i); draw(); } }; });
-  poolEls.forEach((t,ti)=>{ t.onclick=()=>{ if(filled.length>=chars.length)return; filled.push(ti); draw(); if(filled.length===chars.length){ const ans=filled.map(x=>pool[x]).join(''); setTimeout(()=>{ ans===it.w?onCorrect(it):onWrong(it); },250); } }; });
-  draw();
+  const inp=document.getElementById('writeIn');
+  function judge(){
+    const v=inp.value.trim();
+    if(/[a-zA-Z]/.test(v))return;
+    if(v.length>=chars.length){ const ans=v.slice(0,chars.length); setTimeout(()=>{ ans===it.w?onCorrect(it):onWrong(it); },250); }
+  }
+  inp.addEventListener('input',judge);
+  inp.addEventListener('compositionend',()=>setTimeout(judge,0));
+  setTimeout(()=>{ try{ inp.focus(); }catch(e){} },300);
 }
 function makePinyinDistractors(ans){
   const base=stripTone(ans); const set=new Set([ans]); const out=[];
